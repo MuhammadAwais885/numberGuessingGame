@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Balloon Pop Game</title>
+
+<style>
+
+body{
+    text-align:center;
+    font-family:Arial;
+    background:skyblue;
+}
+
+#AreaGame{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+    margin-top:40px;
+}
+
+.balloon{
+    width:70px;
+    height:90px;
+    border-radius:50%;
+    background:rgb(124, 70, 211);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    position:relative;
+}
+
+.balloon::after{
+    content:"";
+    width:2px;
+    height:30px;
+    background:black;
+    position:absolute;
+    bottom:-30px;
+}
+
+button{
+    margin-top:40px;
+    padding:10px 20px;
+    font-size:16px;
+    cursor:pointer;
+    background-color: rgb(51, 255, 0);
+
+}
+
+#banner{
+    display:none;
+    margin-top:30px;
+}
+
+.pop{
+    transform:scale(1.5);
+    opacity:0;
+    transition:0.5s;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🎈 Balloon Game 🎈</h1>
+
+<div id="AreaGame"></div>
+
+<button onclick="playGame()"  >Enter a Number</button>
+
+<div id="banner">
+<h2 id="message"></h2>
+<button onclick="restartGame()">Replay Game</button>
+</div>
+
+<script>
+
+const AreaGame = document.getElementById("AreaGame");
+
+function createBalloons(){
+
+    AreaGame.innerHTML="";
+
+    for(let i=1;i<=10;i++){
+
+        let balloon = document.createElement("div");
+
+        balloon.className="balloon";
+        balloon.innerText=i;
+        balloon.id="balloon"+i;
+
+        AreaGame.appendChild(balloon);
+
+    }
+
+}
+
+createBalloons();
+
+function playGame(){
+
+    let userNumber = prompt("Enter number between 1 and 10");
+
+    if(userNumber < 1 || userNumber > 10){
+        alert("Please enter number between 1 and 10");
+        return;
+    }
+
+    let balloon = document.getElementById("balloon"+userNumber);
+
+    balloon.classList.add("pop");
+
+    setTimeout(()=>{
+
+        document.getElementById("message").innerText="🎉 Congratulations!";
+        document.getElementById("banner").style.display="block";
+
+    },500);
+
+}
+
+function restartGame(){
+
+    let play = prompt("Press Y to replay");
+
+    if(play === "Y" || play === "y"){
+
+        document.getElementById("banner").style.display="none";
+        createBalloons();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
